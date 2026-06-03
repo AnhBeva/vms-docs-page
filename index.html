@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tài liệu phân tích hệ thống VMS và AIS message">
+  <title>VMS Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230071e3'/%3E%3Cpath d='M19 18h8l5 18 5-18h8L35.8 46h-7.6L19 18z' fill='white'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#overview" aria-label="VMS Knowledge Base">
+        <span class="brand-mark">V</span>
+        <span>
+          <strong>VMS Knowledge Base</strong>
+          <small>Architecture & AIS Message</small>
+        </span>
+      </a>
+
+      <nav class="doc-switcher" aria-label="Chọn tài liệu">
+        <button class="doc-tab active" data-doc="source">Source Code</button>
+        <button class="doc-tab" data-doc="ais">AIS Message</button>
+      </nav>
+
+      <button class="menu-button" type="button" aria-label="Mở mục lục" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <label class="search-label" for="search-input">Tìm nhanh</label>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10.8 18a7.2 7.2 0 1 1 5.1-2.1l4.1 4.1-1.4 1.4-4.1-4.1A7.15 7.15 0 0 1 10.8 18Zm0-2a5.2 5.2 0 1 0 0-10.4 5.2 5.2 0 0 0 0 10.4Z"/>
+          </svg>
+          <input id="search-input" type="search" placeholder="VD: Redis, AIVDM, WebSocket...">
+        </div>
+        <div class="search-results" id="search-results"></div>
+      </div>
+
+      <div class="sidebar-card toc-card">
+        <div class="toc-title">Mục lục</div>
+        <nav id="toc" class="toc" aria-label="Mục lục tài liệu"></nav>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="hero" id="overview">
+        <div class="eyebrow">VMS Documentation</div>
+        <h1>Hai tài liệu kỹ thuật trong một trải nghiệm đọc mạch lạc.</h1>
+        <p>
+          Phân tích kiến trúc source code VMS và nguyên lý AIS message, được chuyển thành web có tìm kiếm,
+          mục lục tự động, sơ đồ Mermaid và bố cục tối ưu cho đọc sâu.
+        </p>
+        <div class="hero-actions">
+          <button class="primary-action" data-doc="source">Đọc kiến trúc VMS</button>
+          <button class="secondary-action" data-doc="ais">Đọc AIS message</button>
+        </div>
+      </section>
+
+      <section class="status-panel" aria-live="polite">
+        <div>
+          <span class="status-dot"></span>
+          <span id="doc-status">Đang tải tài liệu...</span>
+        </div>
+        <button id="back-to-top" type="button">Lên đầu</button>
+      </section>
+
+      <article id="document" class="document"></article>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
